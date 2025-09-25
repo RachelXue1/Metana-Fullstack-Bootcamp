@@ -1,0 +1,364 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background-color: #161b22;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #9EF01A, #70E000);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.welcome-text h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.welcome-text p {
+    font-size: 14px;
+    color: #7d8590;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mood-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #21262d;
+    border: 1px solid #30363d;
+    padding: 6px 12px;
+    border-radius: 16px;
+    color: #7d8590;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mood-btn:hover {
+    border-color: #9EF01A;
+}
+
+.header-icon {
+    width: 32px;
+    height: 32px;
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 16px;
+}
+
+.header-icon:hover {
+    background: #30363d;
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+}
+
+/* Tasks Section */
+.tasks-section {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.section-info h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #9EF01A;
+    margin-bottom: 4px;
+}
+
+.section-info p {
+    font-size: 13px;
+    color: #7d8590;
+}
+
+.section-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control-btn {
+    padding: 6px 12px;
+    border: 1px solid #30363d;
+    background: transparent;
+    color: #ffffff;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.control-btn:hover {
+    background: #30363d;
+}
+
+.control-btn.primary {
+    background: #9EF01A;
+    color: #000000;
+    border-color: #9EF01A;
+    font-weight: 600;
+}
+
+.control-btn.secondary {
+    background: #70E000;
+    color: #000000;
+    border-color: #70E000;
+    font-weight: 600;
+}
+
+/* Tasks Grid */
+.tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.task-card {
+    background: #30363d;
+    border: 1px solid #40464d;
+    border-radius: 6px;
+    padding: 16px;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.task-card:hover {
+    background: #373e47;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.task-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.task-duration {
+    font-size: 12px;
+    color: #7d8590;
+}
+
+.task-time {
+    font-size: 24px;
+    font-weight: 300;
+    color: #ffffff;
+    margin-top: 8px;
+}
+
+.task-complete {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #9EF01A;
+    border-radius: 50%;
+    background: #9EF01A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task-complete::after {
+    content: '✓';
+    color: #000000;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Suggested Tasks */
+.suggested-section {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.suggested-section h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 16px;
+}
+
+.suggested-task {
+    background: #30363d;
+    border: 1px solid #40464d;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.suggested-task:last-child {
+    margin-bottom: 0;
+}
+
+.suggested-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.suggested-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #9EF01A;
+    margin-bottom: 2px;
+}
+
+.suggested-duration {
+    font-size: 12px;
+    color: #7d8590;
+}
+
+.suggested-time {
+    font-size: 18px;
+    font-weight: 300;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.suggested-basis {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+}
+
+.basis-label {
+    color: #7d8590;
+}
+
+.basis-value {
+    color: #9EF01A;
+    font-weight: 500;
+}
+
+.suggested-icon {
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+.suggested-complete {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #9EF01A;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.suggested-complete:hover {
+    background: #9EF01A;
+}
+
+.suggested-complete.completed {
+    background: #9EF01A;
+}
+
+.suggested-complete.completed::after {
+    content: '✓';
+    color: #000000;
+    font-size: 10px;
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+    
+    .tasks-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form Component</title>
+    <link rel="stylesheet" href="../styles/login.css">
+    <link rel="stylesheet" href="../styles/loginForm.css">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="modal-overlay">
+        <div class="login-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Login</h2>
+                <button class="close-btn" onclick="closeLogin()">&times;</button>
+            </div>
+            
+            <div class="login-content">
+                <h1 class="welcome-title">Welcome Back !</h1>
+                <p class="login-subtitle">Please enter your details to login</p>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            class="form-input" 
+                            placeholder="Name" 
+                            required 
+                            autocomplete="name"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <input 
+                            type="email" 
+                            class="form-input" 
+                            placeholder="Email" 
+                            required 
+                            autocomplete="email"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <input 
+                            type="password" 
+                            class="form-input" 
+                            placeholder="Password" 
+                            required 
+                            autocomplete="current-password"
+                        >
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Standalone Login Page Alternative -->
+    <div class="standalone-login-page" style="display: none;">
+        <div class="standalone-login-container">
+            <div class="login-header">
+                <div class="app-logo">
+                    <div class="logo-icon">⭐</div>
+                    <h1>Mood Todo</h1>
+                </div>
+            </div>
+            
+            <div class="login-card">
+                <h2 class="card-title">Sign In</h2>
+                <p class="card-subtitle">Access your mood-based task manager</p>
+                
+                <form class="standalone-form">
+                    <div class="input-group">
+                        <label for="standalone-email">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="standalone-email"
+                            class="standalone-input" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="standalone-password">Password</label>
+                        <input 
+                            type="password" 
+                            id="standalone-password"
+                            class="standalone-input" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="checkbox">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="standalone-btn">Sign In</button>
+                </form>
+                
+                <div class="signup-prompt">
+                    <p>Don't have an account? <a href="#" class="signup-link">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal login form functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = this.querySelector('input[placeholder="Name"]').value;
+            const email = this.querySelector('input[placeholder="Email"]').value;
+            const password = this.querySelector('input[placeholder="Password"]').value;
+            
+            if (name && email && password) {
+                // Simulate login process
+                console.log('Login attempt:', { name, email });
+                alert(`Welcome back, ${name}!`);
+                
+                // Reset form
+                this.reset();
+            }
+        });
+
+        // Standalone form functionality
+        document.querySelector('.standalone-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('standalone-email').value;
+            const password = document.getElementById('standalone-password').value;
+            const rememberMe = document.querySelector('.checkbox').checked;
+            
+            if (email && password) {
+                console.log('Standalone login:', { email, rememberMe });
+                alert('Login successful!');
+                this.reset();
+            }
+        });
+
+        function closeLogin() {
+            document.querySelector('.modal-overlay').style.display = 'none';
+        }
+
+        // Toggle between modal and standalone views
+        function toggleView() {
+            const modal = document.querySelector('.modal-overlay');
+            const standalone = document.querySelector('.standalone-login-page');
+            
+            if (modal.style.display === 'none') {
+                modal.style.display = 'flex';
+                standalone.style.display = 'none';
+            } else {
+                modal.style.display = 'none';
+                standalone.style.display = 'flex';
+            }
+        }
+
+        // Keyboard accessibility
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLogin();
+            }
+        });
+
+        // Form validation feedback
+        document.querySelectorAll('.form-input, .standalone-input').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.required && !this.value) {
+                    this.classList.add('error');
+                } else {
+                    this.classList.remove('error');
+                }
+            });
+            
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+            });
+        });
+    </script>
+</body>
+</html>

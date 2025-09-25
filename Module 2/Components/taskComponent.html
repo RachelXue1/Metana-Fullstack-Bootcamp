@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Component</title>
+    <link rel="stylesheet" href="../styles/taskComponent.css">
+</head>
+<body>
+    <div class="component-container">
+        <h1 class="page-title">Task Component</h1>
+        
+        <!-- Simple Task Card -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-info">
+                    <h3 class="task-title">Run!</h3>
+                    <div class="task-duration">4 mins</div>
+                </div>
+                <button class="task-complete completed" onclick="toggleComplete(this)"></button>
+            </div>
+            <div class="task-time">1:21 PM</div>
+        </div>
+
+        <!-- Task Card with Description -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-info">
+                    <h3 class="task-title">Complete Project Proposal</h3>
+                    <div class="task-duration">45 mins</div>
+                </div>
+                <button class="task-complete" onclick="toggleComplete(this)"></button>
+            </div>
+            <div class="task-description">
+                Finalize the project proposal document with all requirements and submit to the team for review.
+            </div>
+            <div class="task-time">3:15 PM</div>
+        </div>
+
+        <!-- Task Card with Action Buttons -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-info">
+                    <h3 class="task-title">Team Meeting Preparation</h3>
+                    <div class="task-duration">30 mins</div>
+                </div>
+                <button class="task-complete" onclick="toggleComplete(this)"></button>
+            </div>
+            <div class="task-description">
+                Prepare agenda items and review previous meeting notes before the weekly team meeting.
+            </div>
+            <div class="task-time">10:00 AM</div>
+            
+            <!-- Action Buttons -->
+            <div class="task-actions">
+                <button class="action-btn edit-btn" onclick="editTask(this)">
+                    <span class="btn-icon">✏️</span>
+                    <span>Edit</span>
+                </button>
+                <button class="action-btn complete-btn" onclick="completeTask(this)">
+                    <span class="btn-icon">✅</span>
+                    <span>Complete</span>
+                </button>
+                <button class="action-btn delete-btn" onclick="deleteTask(this)">
+                    <span class="btn-icon">🗑️</span>
+                    <span>Delete</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- High Priority Task -->
+        <div class="task-card priority-high">
+            <div class="priority-indicator"></div>
+            <div class="task-header">
+                <div class="task-info">
+                    <h3 class="task-title">Fix Critical Bug</h3>
+                    <div class="task-duration">60 mins</div>
+                </div>
+                <button class="task-complete" onclick="toggleComplete(this)"></button>
+            </div>
+            <div class="task-description">
+                Urgent bug fix required for the payment processing system before the next deployment.
+            </div>
+            <div class="task-time">2:30 PM</div>
+            <div class="task-actions">
+                <button class="action-btn edit-btn" onclick="editTask(this)">
+                    <span class="btn-icon">✏️</span>
+                    <span>Edit</span>
+                </button>
+                <button class="action-btn complete-btn" onclick="completeTask(this)">
+                    <span class="btn-icon">✅</span>
+                    <span>Complete</span>
+                </button>
+                <button class="action-btn delete-btn" onclick="deleteTask(this)">
+                    <span class="btn-icon">🗑️</span>
+                    <span>Delete</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Overdue Task -->
+        <div class="task-card overdue">
+            <div class="task-header">
+                <div class="task-info">
+                    <h3 class="task-title">Submit Expense Report</h3>
+                    <div class="task-duration">15 mins</div>
+                </div>
+                <button class="task-complete" onclick="toggleComplete(this)"></button>
+            </div>
+            <div class="task-description">
+                Monthly expense report submission deadline has passed. Submit immediately.
+            </div>
+            <div class="task-time overdue-time">Yesterday 5:00 PM</div>
+            <div class="task-actions">
+                <button class="action-btn edit-btn" onclick="editTask(this)">
+                    <span class="btn-icon">✏️</span>
+                    <span>Edit</span>
+                </button>
+                <button class="action-btn complete-btn" onclick="completeTask(this)">
+                    <span class="btn-icon">✅</span>
+                    <span>Complete</span>
+                </button>
+                <button class="action-btn delete-btn" onclick="deleteTask(this)">
+                    <span class="btn-icon">🗑️</span>
+                    <span>Delete</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Completed Task -->
+        <div class="task-card completed">
+            <div class="task-header">
+                <div class="task-info">
+                    <h3 class="task-title">Daily Standup Meeting</h3>
+                    <div class="task-duration">15 mins</div>
+                </div>
+                <button class="task-complete completed" onclick="toggleComplete(this)"></button>
+            </div>
+            <div class="task-description">
+                Attended the daily standup meeting and provided project updates to the team.
+            </div>
+            <div class="task-time">9:30 AM</div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle task completion
+        function toggleComplete(button) {
+            const taskCard = button.closest('.task-card');
+            const isCompleted = button.classList.contains('completed');
+            
+            if (isCompleted) {
+                button.classList.remove('completed');
+                taskCard.classList.remove('completed');
+            } else {
+                button.classList.add('completed');
+                taskCard.classList.add('completed');
+            }
+        }
+
+        // Edit task function
+        function editTask(button) {
+            const taskCard = button.closest('.task-card');
+            const taskTitle = taskCard.querySelector('.task-title').textContent;
+            alert(`Edit task: ${taskTitle}`);
+            
+            // In a real app, this would open an edit modal or form
+            console.log('Edit task clicked for:', taskTitle);
+        }
+
+        // Complete task function
+        function completeTask(button) {
+            const taskCard = button.closest('.task-card');
+            const completeButton = taskCard.querySelector('.task-complete');
+            
+            // Toggle completion using the main complete function
+            toggleComplete(completeButton);
+        }
+
+        // Delete task function
+        function deleteTask(button) {
+            const taskCard = button.closest('.task-card');
+            const taskTitle = taskCard.querySelector('.task-title').textContent;
+            
+            if (confirm(`Are you sure you want to delete "${taskTitle}"?`)) {
+                // Add fade-out animation
+                taskCard.style.opacity = '0';
+                taskCard.style.transform = 'translateX(-20px)';
+                
+                // Remove from DOM after animation
+                setTimeout(() => {
+                    taskCard.remove();
+                }, 300);
+            }
+        }
+
+        // Add hover effects and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const taskCards = document.querySelectorAll('.task-card');
+            
+            taskCards.forEach(card => {
+                // Add subtle hover animation
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+
+        // Simulate adding new tasks
+        function addSampleTask() {
+            const container = document.querySelector('.component-container');
+            const newTask = document.createElement('div');
+            newTask.className = 'task-card';
+            newTask.innerHTML = `
+                <div class="task-header">
+                    <div class="task-info">
+                        <h3 class="task-title">New Sample Task</h3>
+                        <div class="task-duration">20 mins</div>
+                    </div>
+                    <button class="task-complete" onclick="toggleComplete(this)"></button>
+                </div>
+                <div class="task-description">
+                    This is a dynamically added task to demonstrate the component functionality.
+                </div>
+                <div class="task-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                <div class="task-actions">
+                    <button class="action-btn edit-btn" onclick="editTask(this)">
+                        <span class="btn-icon">✏️</span>
+                        <span>Edit</span>
+                    </button>
+                    <button class="action-btn complete-btn" onclick="completeTask(this)">
+                        <span class="btn-icon">✅</span>
+                        <span>Complete</span>
+                    </button>
+                    <button class="action-btn delete-btn" onclick="deleteTask(this)">
+                        <span class="btn-icon">🗑️</span>
+                        <span>Delete</span>
+                    </button>
+                </div>
+            `;
+            
+            // Add with animation
+            newTask.style.opacity = '0';
+            newTask.style.transform = 'translateY(20px)';
+            container.appendChild(newTask);
+            
+            // Animate in
+            setTimeout(() => {
+                newTask.style.opacity = '1';
+                newTask.style.transform = 'translateY(0)';
+            }, 100);
+        }
+
+        // Add sample task button (for testing)
+        document.addEventListener('DOMContentLoaded', function() {
+            const addButton = document.createElement('button');
+            addButton.textContent = 'Add Sample Task';
+            addButton.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: #9EF01A;
+                color: #000;
+                border: none;
+                padding: 12px 20px;
+                border-radius: 6px;
+                font-weight: 600;
+                cursor: pointer;
+                box-shadow: 0 4px 12px rgba(158, 240, 26, 0.3);
+            `;
+            addButton.onclick = addSampleTask;
+            document.body.appendChild(addButton);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Selector Component</title>
+    <link rel="stylesheet" href="../styles/moodSelecter.css">
+</head>
+<body>
+    <!-- Mood Selector Modal -->
+    <div class="mood-modal-overlay">
+        <div class="mood-selector-modal">
+            <!-- Modal Header -->
+            <div class="mood-modal-header">
+                <h2 class="mood-modal-title">How are you feeling?</h2>
+                <button class="mood-close-btn" onclick="closeMoodModal()">&times;</button>
+            </div>
+
+            <!-- Mood Selection Container -->
+            <div class="mood-selection-container">
+                <!-- Mood Emoji Options -->
+                <div class="mood-emoji-options">
+                    <button class="mood-emoji" data-mood="sad" data-value="0" onclick="selectMood(0)">
+                        <span class="emoji-icon">☹️</span>
+                    </button>
+                    <button class="mood-emoji" data-mood="neutral" data-value="1" onclick="selectMood(1)">
+                        <span class="emoji-icon">😐</span>
+                    </button>
+                    <button class="mood-emoji active" data-mood="happy" data-value="2" onclick="selectMood(2)">
+                        <span class="emoji-icon">😊</span>
+                    </button>
+                </div>
+
+                <!-- Mood Slider -->
+                <div class="mood-slider-container">
+                    <input 
+                        type="range" 
+                        id="moodSlider" 
+                        class="mood-slider" 
+                        min="0" 
+                        max="2" 
+                        value="2" 
+                        step="1"
+                        onInput="updateMoodSlider(this.value)"
+                    >
+                    <div class="slider-track"></div>
+                    <div class="slider-fill"></div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <button class="save-mood-btn" onclick="saveMoodSelection()">Save Mood</button>
+        </div>
+    </div>
+
+    <!-- Alternative Button Group Version -->
+    <div class="mood-button-group-container" style="display: none;">
+        <div class="mood-button-group">
+            <h3>Select Your Mood</h3>
+            <div class="mood-buttons">
+                <button class="mood-button" data-mood="sad" onclick="selectButtonMood('sad', this)">
+                    <span class="mood-icon">☹️</span>
+                    <span class="mood-label">Sad</span>
+                </button>
+                <button class="mood-button" data-mood="neutral" onclick="selectButtonMood('neutral', this)">
+                    <span class="mood-icon">😐</span>
+                    <span class="mood-label">Neutral</span>
+                </button>
+                <button class="mood-button active" data-mood="happy" onclick="selectButtonMood('happy', this)">
+                    <span class="mood-icon">😊</span>
+                    <span class="mood-label">Happy</span>
+                </button>
+                <button class="mood-button" data-mood="excited" onclick="selectButtonMood('excited', this)">
+                    <span class="mood-icon">😄</span>
+                    <span class="mood-label">Excited</span>
+                </button>
+                <button class="mood-button" data-mood="tired" onclick="selectButtonMood('tired', this)">
+                    <span class="mood-icon">😴</span>
+                    <span class="mood-label">Tired</span>
+                </button>
+                <button class="mood-button" data-mood="stressed" onclick="selectButtonMood('stressed', this)">
+                    <span class="mood-icon">😰</span>
+                    <span class="mood-label">Stressed</span>
+                </button>
+            </div>
+            <button class="confirm-mood-btn" onclick="confirmButtonMood()">Confirm Selection</button>
+        </div>
+    </div>
+
+    <!-- Dropdown Version -->
+    <div class="mood-dropdown-container" style="display: none;">
+        <div class="mood-dropdown-card">
+            <h3>How are you feeling today?</h3>
+            <div class="mood-dropdown-wrapper">
+                <select id="moodDropdown" class="mood-dropdown" onchange="handleDropdownChange()">
+                    <option value="">Choose your mood...</option>
+                    <option value="happy">😊 Happy</option>
+                    <option value="excited">😄 Excited</option>
+                    <option value="neutral">😐 Neutral</option>
+                    <option value="tired">😴 Tired</option>
+                    <option value="sad">☹️ Sad</option>
+                    <option value="stressed">😰 Stressed</option>
+                    <option value="angry">😠 Angry</option>
+                    <option value="confused">😕 Confused</option>
+                </select>
+                <div class="dropdown-arrow">▼</div>
+            </div>
+            <div class="selected-mood-display" id="selectedMoodDisplay">
+                <span class="current-mood-text">Select a mood to continue</span>
+            </div>
+            <button class="apply-mood-btn" onclick="applyDropdownMood()" disabled>Apply Mood</button>
+        </div>
+    </div>
+
+    <script>
+        let currentMood = 'happy';
+        let currentMoodValue = 2;
+
+        // Initialize mood selector
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSliderFill(2);
+        });
+
+        // Slider mood selection
+        function selectMood(value) {
+            const moods = ['sad', 'neutral', 'happy'];
+            currentMood = moods[value];
+            currentMoodValue = value;
+            
+            // Update slider
+            document.getElementById('moodSlider').value = value;
+            updateSliderFill(value);
+            
+            // Update emoji states
+            document.querySelectorAll('.mood-emoji').forEach((emoji, index) => {
+                emoji.classList.toggle('active', index === value);
+            });
+        }
+
+        // Update mood from slider
+        function updateMoodSlider(value) {
+            selectMood(parseInt(value));
+        }
+
+        // Update slider visual fill
+        function updateSliderFill(value) {
+            const sliderFill = document.querySelector('.slider-fill');
+            const percentage = (value / 2) * 100;
+            sliderFill.style.width = percentage + '%';
+        }
+
+        // Save mood selection
+        function saveMoodSelection() {
+            const moodEmojis = { sad: '☹️', neutral: '😐', happy: '😊' };
+            const selectedMood = `${currentMood} ${moodEmojis[currentMood]}`;
+            
+            console.log('Mood saved:', selectedMood);
+            alert(`Mood saved: ${selectedMood}`);
+            
+            // Here you would typically update the app's mood state
+            updateAppMood(currentMood);
+            closeMoodModal();
+        }
+
+        // Button group mood selection
+        function selectButtonMood(mood, button) {
+            currentMood = mood;
+            
+            // Update button states
+            document.querySelectorAll('.mood-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            button.classList.add('active');
+            
+            console.log('Button mood selected:', mood);
+        }
+
+        // Confirm button group selection
+        function confirmButtonMood() {
+            const moodEmojis = { 
+                sad: '☹️', neutral: '😐', happy: '😊', 
+                excited: '😄', tired: '😴', stressed: '😰' 
+            };
+            const selectedMood = `${currentMood} ${moodEmojis[currentMood]}`;
+            
+            alert(`Mood confirmed: ${selectedMood}`);
+            updateAppMood(currentMood);
+        }
+
+        // Dropdown mood selection
+        function handleDropdownChange() {
+            const dropdown = document.getElementById('moodDropdown');
+            const display = document.getElementById('selectedMoodDisplay');
+            const applyBtn = document.querySelector('.apply-mood-btn');
+            
+            if (dropdown.value) {
+                const selectedText = dropdown.options[dropdown.selectedIndex].text;
+                display.innerHTML = `<span class="current-mood-text">Selected: <strong>${selectedText}</strong></span>`;
+                applyBtn.disabled = false;
+                currentMood = dropdown.value;
+            } else {
+                display.innerHTML = '<span class="current-mood-text">Select a mood to continue</span>';
+                applyBtn.disabled = true;
+            }
+        }
+
+        // Apply dropdown mood
+        function applyDropdownMood() {
+            const dropdown = document.getElementById('moodDropdown');
+            const selectedText = dropdown.options[dropdown.selectedIndex].text;
+            
+            alert(`Mood applied: ${selectedText}`);
+            updateAppMood(currentMood);
+        }
+
+        // Update app mood (this would integrate with your main app)
+        function updateAppMood(mood) {
+            // This function would update the main app's mood state
+            console.log('Updating app mood to:', mood);
+            
+            // Example: Update mood indicator in header
+            const moodEmojis = { 
+                sad: '☹️', neutral: '😐', happy: '😊', 
+                excited: '😄', tired: '😴', stressed: '😰',
+                angry: '😠', confused: '😕'
+            };
+            
+            // If main app has mood indicator, update it
+            const moodIndicator = document.querySelector('.mood-emoji-display');
+            if (moodIndicator) {
+                moodIndicator.textContent = moodEmojis[mood] || '😊';
+            }
+        }
+
+        // Modal functions
+        function closeMoodModal() {
+            document.querySelector('.mood-modal-overlay').style.display = 'none';
+        }
+
+        function openMoodModal() {
+            document.querySelector('.mood-modal-overlay').style.display = 'flex';
+        }
+
+        // Toggle between different mood selector versions
+        function showSliderVersion() {
+            document.querySelector('.mood-modal-overlay').style.display = 'flex';
+            document.querySelector('.mood-button-group-container').style.display = 'none';
+            document.querySelector('.mood-dropdown-container').style.display = 'none';
+        }
+
+        function showButtonVersion() {
+            document.querySelector('.mood-modal-overlay').style.display = 'none';
+            document.querySelector('.mood-button-group-container').style.display = 'flex';
+            document.querySelector('.mood-dropdown-container').style.display = 'none';
+        }
+
+        function showDropdownVersion() {
+            document.querySelector('.mood-modal-overlay').style.display = 'none';
+            document.querySelector('.mood-button-group-container').style.display = 'none';
+            document.querySelector('.mood-dropdown-container').style.display = 'flex';
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeMoodModal();
+            }
+            
+            // Number keys to select mood
+            if (e.key >= '1' && e.key <= '3') {
+                const value = parseInt(e.key) - 1;
+                selectMood(value);
+            }
+        });
+
+        // Click outside to close modal
+        document.querySelector('.mood-modal-overlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMoodModal();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swiped left - decrease mood
+                    const newValue = Math.max(0, currentMoodValue - 1);
+                    selectMood(newValue);
+                } else {
+                    // Swiped right - increase mood
+                    const newValue = Math.min(2, currentMoodValue + 1);
+                    selectMood(newValue);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

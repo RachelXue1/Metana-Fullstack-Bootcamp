@@ -1,0 +1,586 @@
+/* Mood Selector Component Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background-color: #161b22;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Modal Overlay */
+.mood-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+/* Mood Selector Modal */
+.mood-selector-modal {
+    background: #30363d;
+    border: 1px solid #40464d;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    padding: 0;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    animation: moodModalSlide 0.3s ease-out;
+    overflow: hidden;
+}
+
+@keyframes moodModalSlide {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Modal Header */
+.mood-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #40464d;
+}
+
+.mood-modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.mood-close-btn {
+    background: none;
+    border: none;
+    color: #7d8590;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mood-close-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Mood Selection Container */
+.mood-selection-container {
+    padding: 32px 24px 24px 24px;
+}
+
+/* Mood Emoji Options */
+.mood-emoji-options {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 0 20px;
+}
+
+.mood-emoji {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    opacity: 0.4;
+    transform: scale(0.9);
+}
+
+.mood-emoji:hover {
+    opacity: 0.7;
+    transform: scale(1);
+}
+
+.mood-emoji.active {
+    opacity: 1;
+    transform: scale(1.1);
+    background: rgba(158, 240, 26, 0.1);
+    box-shadow: 0 0 20px rgba(158, 240, 26, 0.2);
+}
+
+.emoji-icon {
+    font-size: 32px;
+    display: block;
+}
+
+/* Mood Slider Container */
+.mood-slider-container {
+    position: relative;
+    margin: 24px 0;
+    height: 6px;
+}
+
+.mood-slider {
+    width: 100%;
+    height: 6px;
+    background: transparent;
+    outline: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.slider-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: #40464d;
+    border-radius: 3px;
+}
+
+.slider-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 6px;
+    background: #9EF01A;
+    border-radius: 3px;
+    width: 100%;
+    transition: width 0.2s ease;
+}
+
+/* Slider Thumb */
+.mood-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #9EF01A;
+    cursor: pointer;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+.mood-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(158, 240, 26, 0.4);
+}
+
+.mood-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #9EF01A;
+    cursor: pointer;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.mood-slider::-moz-range-track {
+    height: 6px;
+    background: #40464d;
+    border-radius: 3px;
+    border: none;
+}
+
+/* Save Mood Button */
+.save-mood-btn {
+    width: 100%;
+    background: #9EF01A;
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s ease;
+}
+
+.save-mood-btn:hover {
+    background: #8ED015;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(158, 240, 26, 0.3);
+}
+
+.save-mood-btn:active {
+    transform: translateY(0);
+}
+
+/* Button Group Version */
+.mood-button-group-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #161b22;
+}
+
+.mood-button-group {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 500px;
+    width: 100%;
+}
+
+.mood-button-group h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.mood-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.mood-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: #30363d;
+    border: 1px solid #40464d;
+    border-radius: 8px;
+    padding: 16px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #ffffff;
+}
+
+.mood-button:hover {
+    background: #373e47;
+    border-color: #9EF01A;
+    transform: translateY(-2px);
+}
+
+.mood-button.active {
+    background: rgba(158, 240, 26, 0.1);
+    border-color: #9EF01A;
+    color: #9EF01A;
+}
+
+.mood-icon {
+    font-size: 24px;
+}
+
+.mood-label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.confirm-mood-btn {
+    width: 100%;
+    background: #9EF01A;
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.confirm-mood-btn:hover {
+    background: #8ED015;
+    transform: translateY(-1px);
+}
+
+/* Dropdown Version */
+.mood-dropdown-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #161b22;
+}
+
+.mood-dropdown-card {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.mood-dropdown-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.mood-dropdown-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.mood-dropdown {
+    width: 100%;
+    background: #30363d;
+    border: 1px solid #40464d;
+    border-radius: 6px;
+    padding: 12px 40px 12px 16px;
+    font-size: 14px;
+    color: #ffffff;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.mood-dropdown:focus {
+    outline: none;
+    border-color: #9EF01A;
+    box-shadow: 0 0 0 2px rgba(158, 240, 26, 0.1);
+}
+
+.mood-dropdown option {
+    background: #30363d;
+    color: #ffffff;
+    padding: 8px;
+}
+
+.dropdown-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7d8590;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.selected-mood-display {
+    background: rgba(158, 240, 26, 0.1);
+    border: 1px solid rgba(158, 240, 26, 0.2);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.current-mood-text {
+    color: #9EF01A;
+    font-size: 14px;
+}
+
+.apply-mood-btn {
+    width: 100%;
+    background: #9EF01A;
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.apply-mood-btn:hover:not(:disabled) {
+    background: #8ED015;
+    transform: translateY(-1px);
+}
+
+.apply-mood-btn:disabled {
+    background: #40464d;
+    color: #7d8590;
+    cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mood-modal-overlay {
+        padding: 16px;
+    }
+    
+    .mood-selector-modal {
+        max-width: 100%;
+    }
+    
+    .mood-modal-header {
+        padding: 16px 20px;
+    }
+    
+    .mood-selection-container {
+        padding: 24px 20px 20px 20px;
+    }
+    
+    .mood-emoji-options {
+        padding: 0 10px;
+        margin-bottom: 20px;
+    }
+    
+    .emoji-icon {
+        font-size: 28px;
+    }
+    
+    .mood-buttons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .mood-button {
+        padding: 12px 8px;
+    }
+    
+    .mood-icon {
+        font-size: 20px;
+    }
+    
+    .mood-label {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mood-modal-header {
+        padding: 12px 16px;
+    }
+    
+    .mood-selection-container {
+        padding: 20px 16px 16px 16px;
+    }
+    
+    .mood-emoji-options {
+        padding: 0 5px;
+        margin-bottom: 16px;
+    }
+    
+    .emoji-icon {
+        font-size: 24px;
+    }
+    
+    .mood-buttons {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .mood-button-group,
+    .mood-dropdown-card {
+        padding: 24px 20px;
+    }
+}
+
+/* Accessibility Improvements */
+.mood-emoji:focus,
+.mood-button:focus,
+.save-mood-btn:focus,
+.confirm-mood-btn:focus,
+.apply-mood-btn:focus {
+    outline: 2px solid #9EF01A;
+    outline-offset: 2px;
+}
+
+.mood-close-btn:focus {
+    outline: 2px solid #9EF01A;
+    outline-offset: 2px;
+}
+
+.mood-slider:focus {
+    outline: 2px solid #9EF01A;
+    outline-offset: 4px;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .mood-selector-modal,
+    .mood-button-group,
+    .mood-dropdown-card {
+        border-width: 2px;
+    }
+    
+    .mood-button {
+        border-width: 2px;
+    }
+    
+    .mood-dropdown {
+        border-width: 2px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .mood-emoji,
+    .mood-button,
+    .save-mood-btn,
+    .confirm-mood-btn,
+    .apply-mood-btn {
+        transition: none;
+    }
+    
+    .mood-emoji:hover,
+    .mood-button:hover,
+    .save-mood-btn:hover,
+    .confirm-mood-btn:hover {
+        transform: none;
+    }
+    
+    @keyframes moodModalSlide {
+        from, to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+/* Print Styles */
+@media print {
+    .mood-modal-overlay {
+        background: white;
+        position: static;
+    }
+    
+    .mood-selector-modal,
+    .mood-button-group,
+    .mood-dropdown-card {
+        background: white;
+        color: black;
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+    
+    .mood-close-btn {
+        display: none;
+    }
+    
+    .emoji-icon {
+        color: black;
+    }
+}

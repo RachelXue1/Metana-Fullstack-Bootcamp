@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood-Based To-Do App</title>
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="welcome-section">
+                <div class="logo">⭐</div>
+                <div class="welcome-text">
+                    <h1>Welcome</h1>
+                    <p>Guest</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <div class="mood-btn">
+                    <span>Mood:</span>
+                    <span>😊</span>
+                </div>
+                <div class="header-icon">🔗</div>
+                <div class="header-icon">👤</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Tasks Section -->
+            <section class="tasks-section">
+                <div class="section-header">
+                    <div class="section-info">
+                        <h2>Ready for Today?</h2>
+                        <p>You have 3 tasks planned for today</p>
+                    </div>
+                    <div class="section-controls">
+                        <button class="control-btn">
+                            <span>+</span>
+                            <span>Add Task</span>
+                        </button>
+                        <button class="control-btn primary">Complete All</button>
+                        <button class="control-btn secondary">Show Completed</button>
+                    </div>
+                </div>
+
+                <div class="tasks-grid">
+                    <div class="task-card">
+                        <div class="task-header">
+                            <div class="task-info">
+                                <h3>Run!</h3>
+                                <div class="task-duration">4 mins</div>
+                            </div>
+                            <div class="task-complete"></div>
+                        </div>
+                        <div class="task-time">1:21 PM</div>
+                    </div>
+
+                    <div class="task-card">
+                        <div class="task-header">
+                            <div class="task-info">
+                                <h3>Don't Run</h3>
+                                <div class="task-duration">34 mins</div>
+                            </div>
+                            <div class="task-complete"></div>
+                        </div>
+                        <div class="task-time">12:34 AM</div>
+                    </div>
+
+                    <div class="task-card">
+                        <div class="task-header">
+                            <div class="task-info">
+                                <h3>Bake Brownies</h3>
+                                <div class="task-duration">809 mins</div>
+                            </div>
+                            <div class="task-complete"></div>
+                        </div>
+                        <div class="task-time">12:09 PM</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Suggested Tasks -->
+            <aside class="suggested-section">
+                <h2>Suggested tasks</h2>
+
+                <div class="suggested-task">
+                    <div class="suggested-header">
+                        <div class="suggested-info">
+                            <h3>Read a Book</h3>
+                            <div class="suggested-duration">45 mins</div>
+                        </div>
+                        <div class="suggested-icon">😊</div>
+                    </div>
+                    <div class="suggested-time">12:43 PM</div>
+                    <div class="suggested-basis">
+                        <span class="basis-label">Based on</span>
+                        <span class="basis-value">Mood</span>
+                    </div>
+                    <div class="suggested-complete"></div>
+                </div>
+
+                <div class="suggested-task">
+                    <div class="suggested-header">
+                        <div class="suggested-info">
+                            <h3>Meditation</h3>
+                            <div class="suggested-duration">15 mins</div>
+                        </div>
+                        <div class="suggested-icon">☁️</div>
+                    </div>
+                    <div class="suggested-time">12:43 PM</div>
+                    <div class="suggested-basis">
+                        <span class="basis-label">Based on</span>
+                        <span class="basis-value">Weather - Mostly Cloudy</span>
+                    </div>
+                    <div class="suggested-complete completed"></div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script>
+        // Task completion functionality
+        document.querySelectorAll('.task-complete, .suggested-complete').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('completed');
+            });
+        });
+
+        // Button click handlers
+        document.querySelectorAll('.control-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const text = this.textContent.trim();
+                alert(`Clicked: ${text}`);
+            });
+        });
+
+        // Mood button functionality
+        document.querySelector('.mood-btn').addEventListener('click', function() {
+            alert('Mood selector would open here');
+        });
+
+        // Header icon functionality
+        document.querySelectorAll('.header-icon').forEach(icon => {
+            icon.addEventListener('click', function() {
+                alert('Header icon clicked');
+            });
+        });
+    </script>
+</body>
+</html>

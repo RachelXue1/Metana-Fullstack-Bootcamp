@@ -1,0 +1,434 @@
+/* Task Component Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background-color: #161b22;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.component-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Main Task Card */
+.task-card {
+    background: #30363d;
+    border: 1px solid #40464d;
+    border-radius: 6px;
+    padding: 16px;
+    position: relative;
+    transition: all 0.3s ease;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.task-card:hover {
+    background: #373e47;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Task Header */
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 2px;
+    line-height: 1.3;
+}
+
+.task-duration {
+    font-size: 12px;
+    color: #7d8590;
+    font-weight: 400;
+}
+
+/* Task Description */
+.task-description {
+    color: #7d8590;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    margin-top: 8px;
+}
+
+/* Task Time */
+.task-time {
+    font-size: 24px;
+    font-weight: 300;
+    color: #ffffff;
+    margin-top: 8px;
+}
+
+.overdue-time {
+    color: #f44336;
+}
+
+/* Task Completion Button */
+.task-complete {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #9EF01A;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-complete:hover {
+    background: rgba(158, 240, 26, 0.1);
+    transform: scale(1.1);
+}
+
+.task-complete.completed {
+    background: #9EF01A;
+}
+
+.task-complete.completed::after {
+    content: '✓';
+    color: #000000;
+    font-size: 12px;
+    font-weight: bold;
+    position: absolute;
+}
+
+/* Task Actions */
+.task-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border: 1px solid #40464d;
+    background: transparent;
+    color: #7d8590;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    min-height: 28px;
+}
+
+.action-btn:hover {
+    background: #40464d;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-icon {
+    font-size: 10px;
+}
+
+/* Action Button Variants */
+.edit-btn:hover {
+    border-color: #2196F3;
+    color: #2196F3;
+}
+
+.complete-btn:hover {
+    border-color: #4CAF50;
+    color: #4CAF50;
+}
+
+.delete-btn:hover {
+    border-color: #f44336;
+    color: #f44336;
+}
+
+/* Priority Indicator */
+.priority-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #9EF01A;
+    border-radius: 6px 0 0 6px;
+}
+
+/* Task Card States */
+.task-card.priority-high {
+    border-left: 4px solid #f44336;
+}
+
+.task-card.priority-high .priority-indicator {
+    background: #f44336;
+}
+
+.task-card.overdue {
+    border-left: 4px solid #f44336;
+    background: rgba(244, 67, 54, 0.05);
+}
+
+.task-card.completed {
+    opacity: 0.7;
+    background: rgba(76, 175, 80, 0.05);
+    border-left: 4px solid #4CAF50;
+}
+
+.task-card.completed .task-title {
+    text-decoration: line-through;
+    color: #7d8590;
+}
+
+.task-card.completed .task-description {
+    color: #6c7681;
+}
+
+/* Animation Classes */
+.task-card {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover Effects */
+.task-card:hover .task-complete {
+    border-color: #8ED015;
+}
+
+.task-card:hover .action-btn {
+    opacity: 1;
+}
+
+/* Loading State */
+.task-card.loading {
+    pointer-events: none;
+    opacity: 0.6;
+    position: relative;
+}
+
+.task-card.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #40464d;
+    border-top: 2px solid #9EF01A;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Due Date Badge */
+.due-badge {
+    position: absolute;
+    top: 8px;
+    right: 35px;
+    background: rgba(158, 240, 26, 0.1);
+    border: 1px solid rgba(158, 240, 26, 0.2);
+    color: #9EF01A;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+.due-badge.overdue {
+    background: rgba(244, 67, 54, 0.1);
+    border-color: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+/* Task Tags */
+.task-tags {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.task-tag {
+    background: rgba(125, 133, 144, 0.1);
+    border: 1px solid rgba(125, 133, 144, 0.2);
+    color: #7d8590;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+.task-tag.urgent {
+    background: rgba(244, 67, 54, 0.1);
+    border-color: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+.task-tag.work {
+    background: rgba(33, 150, 243, 0.1);
+    border-color: rgba(33, 150, 243, 0.2);
+    color: #2196F3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .component-container {
+        padding: 0 16px;
+    }
+    
+    .task-card {
+        max-width: 100%;
+    }
+    
+    .task-actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .action-btn {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .task-time {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 20px;
+    }
+    
+    .task-card {
+        padding: 12px;
+    }
+    
+    .task-title {
+        font-size: 13px;
+    }
+    
+    .task-description {
+        font-size: 12px;
+    }
+    
+    .task-time {
+        font-size: 18px;
+    }
+    
+    .task-complete {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .action-btn {
+        font-size: 10px;
+        padding: 5px 10px;
+    }
+}
+
+/* Focus States for Accessibility */
+.task-complete:focus,
+.action-btn:focus {
+    outline: 2px solid #9EF01A;
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .task-card {
+        border-width: 2px;
+    }
+    
+    .action-btn {
+        border-width: 2px;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .task-card,
+    .task-complete,
+    .action-btn {
+        transition: none;
+        animation: none;
+    }
+    
+    .task-card:hover {
+        transform: none;
+    }
+    
+    @keyframes slideIn {
+        from, to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+/* Print Styles */
+@media print {
+    .task-card {
+        background: white;
+        color: black;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+    
+    .task-actions {
+        display: none;
+    }
+    
+    .task-complete {
+        border-color: #666;
+    }
+}
