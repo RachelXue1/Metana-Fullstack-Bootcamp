@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggested Task Component</title>
+    <link rel="stylesheet" href="../Styles/index.css">
+    <link rel="stylesheet" href="../Styles/suggestedTaskComponent.css">
+</head>
+<body style="background-color: #161b22; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;">
+    <div style="max-width: 320px; margin: 0 auto;">
+        <!-- Extracted Suggested Tasks Section -->
+        <aside class="suggested-section">
+            <h2>Suggested tasks</h2>
+
+            <div class="suggested-task">
+                <div class="suggested-header">
+                    <div class="suggested-info">
+                        <h3>Read a Book</h3>
+                        <div class="suggested-duration">45 mins</div>
+                    </div>
+                    <div class="suggested-icon">😊</div>
+                </div>
+                <div class="suggested-time">12:43 PM</div>
+                <div class="suggested-basis">
+                    <span class="basis-label">Based on</span>
+                    <span class="basis-value">Mood</span>
+                </div>
+                <div class="suggested-complete" onclick="toggleComplete(this)"></div>
+            </div>
+
+            <div class="suggested-task">
+                <div class="suggested-header">
+                    <div class="suggested-info">
+                        <h3>Meditation</h3>
+                        <div class="suggested-duration">15 mins</div>
+                    </div>
+                    <div class="suggested-icon">☁️</div>
+                </div>
+                <div class="suggested-time">12:43 PM</div>
+                <div class="suggested-basis">
+                    <span class="basis-label">Based on</span>
+                    <span class="basis-value">Weather - Mostly Cloudy</span>
+                </div>
+                <div class="suggested-complete completed" onclick="toggleComplete(this)"></div>
+            </div>
+
+            <!-- Additional Suggested Tasks for Demo -->
+            <div class="suggested-task">
+                <div class="suggested-header">
+                    <div class="suggested-info">
+                        <h3>Go for a Walk</h3>
+                        <div class="suggested-duration">30 mins</div>
+                    </div>
+                    <div class="suggested-icon">🌤️</div>
+                </div>
+                <div class="suggested-time">3:00 PM</div>
+                <div class="suggested-basis">
+                    <span class="basis-label">Based on</span>
+                    <span class="basis-value">Weather - Sunny</span>
+                </div>
+                <div class="suggested-complete" onclick="toggleComplete(this)"></div>
+            </div>
+
+            <div class="suggested-task">
+                <div class="suggested-header">
+                    <div class="suggested-info">
+                        <h3>Call a Friend</h3>
+                        <div class="suggested-duration">20 mins</div>
+                    </div>
+                    <div class="suggested-icon">😄</div>
+                </div>
+                <div class="suggested-time">5:30 PM</div>
+                <div class="suggested-basis">
+                    <span class="basis-label">Based on</span>
+                    <span class="basis-value">Mood - Happy</span>
+                </div>
+                <div class="suggested-complete" onclick="toggleComplete(this)"></div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Toggle completion for suggested tasks
+        function toggleComplete(element) {
+            element.classList.toggle('completed');
+        }
+
+        // Add event listeners to all completion buttons
+        document.querySelectorAll('.suggested-complete').forEach(btn => {
+            if (!btn.onclick) {
+                btn.addEventListener('click', function() {
+                    this.classList.toggle('completed');
+                });
+            }
+        });
+
+        // Demo function to add new suggested task
+        function addSuggestedTask(title, duration, icon, basis, time) {
+            const suggestedSection = document.querySelector('.suggested-section');
+            const newTask = document.createElement('div');
+            newTask.className = 'suggested-task';
+            
+            newTask.innerHTML = `
+                <div class="suggested-header">
+                    <div class="suggested-info">
+                        <h3>${title}</h3>
+                        <div class="suggested-duration">${duration}</div>
+                    </div>
+                    <div class="suggested-icon">${icon}</div>
+                </div>
+                <div class="suggested-time">${time}</div>
+                <div class="suggested-basis">
+                    <span class="basis-label">Based on</span>
+                    <span class="basis-value">${basis}</span>
+                </div>
+                <div class="suggested-complete" onclick="toggleComplete(this)"></div>
+            `;
+            
+            suggestedSection.appendChild(newTask);
+            
+            // Add click handler to the new completion button
+            newTask.querySelector('.suggested-complete').addEventListener('click', function() {
+                this.classList.toggle('completed');
+            });
+        }
+    </script>
+</body>
+</html>

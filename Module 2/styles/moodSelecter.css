@@ -144,6 +144,7 @@ body {
     background: transparent;
     outline: none;
     -webkit-appearance: none;
+    appearance: none;
     cursor: pointer;
     position: relative;
     z-index: 2;
